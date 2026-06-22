@@ -2,7 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const fetch = require('node-fetch');
 const app = express();
-app.use(cors());
+
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 app.post('/vee', async (req, res) => {
@@ -19,8 +20,11 @@ app.post('/vee', async (req, res) => {
     const data = await response.json();
     res.json(data);
   } catch (e) {
-    res.status(500).json({ error: 'Something went wrong' });
+    console.error('Error:', e.message);
+    res.status(500).json({ error: e.message });
   }
 });
+
+app.get('/', (req, res) => res.send('Vee is running!'));
 
 app.listen(process.env.PORT || 3000, () => console.log('Vee is running!'));
